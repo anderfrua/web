@@ -238,7 +238,7 @@ export default function WearProject() {
       <P>
         What I take from it is the other half of doing science with data. A model is only as useful as the system
         that feeds it clean data on time and puts its answer, with its uncertainty, in front of the person who has to
-        decide. It is the same discipline I now bring to brain-imaging data.
+        decide. It is the same discipline I want to bring to brain-imaging data in my PhD.
       </P>
 
       {/* Credits */}

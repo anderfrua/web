@@ -239,7 +239,7 @@ export default function SociophysicsProject() {
       <P>
         What I take from this project is a way of working: reduce a messy system to the few interactions that
         matter, check that the reduction matches the data, and only then build the model. It is the same
-        approach I now use for brain networks.
+        approach my PhD takes to brain networks.
       </P>
 
       {/* Credits */}

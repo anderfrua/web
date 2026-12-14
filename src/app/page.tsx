@@ -10,7 +10,7 @@ const research = [
   },
   {
     title: 'Brain and metabolism',
-    body: 'Coupling physiological models of glucose and insulin regulation to brain network dynamics, to ask how insulin resistance and metabolic state shape neural synchronisation and cognition.',
+    body: 'How the body’s metabolic state shapes large-scale brain dynamics, with implications for ageing and metabolic disease.',
   },
   {
     title: 'Biological data meets neuroimaging',
@@ -26,7 +26,7 @@ const timeline: Entry[] = [
     title: 'PhD researcher, Computational Neuroimaging Lab',
     place: 'BioBizkaia Health Research Institute, Cruces University Hospital · PhD in Biomedical Research, UPV/EHU',
     detail:
-      'Supervised by Jesús M. Cortés and Ivan Carcamo, both Ikerbasque researchers. Mathematical and computational modelling of brain dynamics and connectivity, applied to brain ageing, neurodegenerative disease and the interplay between brain and metabolism.',
+      'Supervised by Jesús M. Cortés and Ivan Carcamo, both Ikerbasque researchers. The thesis focuses on mathematical and computational modelling of brain dynamics and connectivity, applied to brain ageing, neurodegenerative disease and the interplay between brain and metabolism.',
     current: true,
   },
   {
@@ -113,8 +113,8 @@ export default function Home() {
           {...reveal(0.16)}
           className="mt-8 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl"
         >
-          I build mathematical and computational models of brain networks to understand how they
-          age, how they fail in neurodegenerative disease, and how the body’s metabolism shapes them.
+          My PhD focuses on mathematical and computational models of brain networks: how they age,
+          how they fail in neurodegenerative disease, and how the body’s metabolism shapes them.
           Based at the <span className="text-text">Computational Neuroimaging Lab, BioBizkaia Health Research Institute</span>.
         </motion.p>
         <motion.div {...reveal(0.24)} className="mt-10 flex flex-wrap gap-3">
