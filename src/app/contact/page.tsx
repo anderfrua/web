@@ -12,8 +12,14 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus('sending');
     const form = e.currentTarget;
+    // Honeypot: people never see this field, so anything in it was filled in by a bot.
+    if ((form.elements.namedItem('website') as HTMLInputElement | null)?.value) {
+      setStatus('sent');
+      form.reset();
+      return;
+    }
+    setStatus('sending');
 
     try {
       const res = await emailjs.sendForm(
@@ -73,17 +79,21 @@ export default function ContactPage() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
+        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label htmlFor="website">Leave this field empty</label>
+          <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
         <div>
           <label htmlFor="name" className="mb-1.5 block text-sm text-muted">Name</label>
-          <input id="name" name="name" type="text" required autoComplete="name" className={inputClass} />
+          <input id="name" name="name" type="text" required maxLength={100} autoComplete="name" className={inputClass} />
         </div>
         <div>
           <label htmlFor="email" className="mb-1.5 block text-sm text-muted">Email</label>
-          <input id="email" name="email" type="email" required autoComplete="email" className={inputClass} />
+          <input id="email" name="email" type="email" required maxLength={200} autoComplete="email" className={inputClass} />
         </div>
         <div>
           <label htmlFor="message" className="mb-1.5 block text-sm text-muted">Message</label>
-          <textarea id="message" name="message" rows={6} required className={inputClass} />
+          <textarea id="message" name="message" rows={6} required maxLength={5000} className={inputClass} />
         </div>
         <button
           type="submit"
