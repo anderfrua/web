@@ -70,7 +70,7 @@ export default function SociophysicsProject() {
       <section aria-label="Summary" className="mt-12 grid gap-6 border-y border-line py-8 sm:grid-cols-3">
         <div>
           <p className="text-sm text-muted">Universal?</p>
-          <p className="mt-1 text-text">Spain follows the same log-normal law as other countries, but five times narrower.</p>
+          <p className="mt-1 text-text">Spain follows the same log-normal shape as other countries, five times narrower because of how Senate ballots work.</p>
         </div>
         <div>
           <p className="text-sm text-muted">Memory?</p>
@@ -118,7 +118,7 @@ export default function SociophysicsProject() {
         with open lists, compare each candidate’s votes <InlineMath math="v" /> with the average of their own
         list, <InlineMath math="N/Q" />, where <InlineMath math="N" /> is the votes for the list and{' '}
         <InlineMath math="Q" /> its number of candidates. The distribution of that ratio is the same in every
-        country and every year, a log-normal curve:
+        country and every year they studied, a log-normal curve:
       </P>
       <Eq math={String.raw`F\!\left(\tfrac{vQ}{N}\right) = \frac{1}{\sqrt{2\pi\sigma^2}\,(vQ/N)} \exp\!\left[-\frac{\left(\ln\tfrac{vQ}{N} - \mu\right)^2}{2\sigma^2}\right]`} />
       <P>
@@ -131,18 +131,34 @@ export default function SociophysicsProject() {
       <P>
         The shape is the same: Spain is log-normal too. The width is not. The universal curve has{' '}
         <InlineMath math="\sigma \approx 1.04" />; Spain has <InlineMath math="\sigma \approx 0.2" />, tightly
-        peaked at 1. <Strong>Spanish candidates almost never stand out from their own list.</Strong> Voters
-        tend to tick every name of the party they support, which fits the strong role of parties in Spanish
-        politics reported in the political-science literature.
+        peaked at 1.
+      </P>
+      <P>
+        The reason is mostly in the rules. In Italy, Poland or Finland each voter picks one candidate within a
+        list, so candidates of the same party compete for votes. In the Spanish Senate each voter can mark up
+        to three names, and most simply mark all three candidates of their party, so candidates of the same
+        list end up with almost the same votes.{' '}
+        <a
+          href="https://doi.org/10.1038/srep01049"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-text underline decoration-muted underline-offset-4 hover:decoration-signal"
+        >
+          Chatterjee, Mitrović and Fortunato (2013)
+        </a>{' '}
+        found the same across fifteen countries: universality holds among countries with similar election
+        rules, and those that deviate do so because of their rules. The strong role of parties in Spanish
+        politics reinforces the effect.
       </P>
       <aside className="my-6 max-w-[65ch] border-l-2 border-signal pl-4 text-sm leading-relaxed text-muted">
         <span className="text-text">Revised version.</span> The results on this page were recomputed with the
         thesis’s code and data, and some values differ from the original thesis.
       </aside>
       <P>
-        So Spain shares the underlying statistics of other democracies, with its own parameters. That is
-        enough to justify the next step: treating Spanish voting behaviour as a collective, physics-like
-        system.
+        So the log-normal shape survives a very different voting rule, and the width follows the rule, as the
+        cross-country evidence predicts. Spain shares the underlying statistics of other open-list
+        democracies, with parameters set by its own electoral system. That is enough to justify the next
+        step: treating Spanish voting behaviour as a collective, physics-like system.
       </P>
 
       {/* Markov */}

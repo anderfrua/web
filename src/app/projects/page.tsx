@@ -21,7 +21,7 @@ const projects = [
     slug: 'project2',
     year: '2024',
     title: 'Voters, spins and memory',
-    description: `Statistical physics applied to Spanish politics: a universal law in Senate votes, a Markov chain of incumbency, and an Ising-type model of how districts vote that you can run in the browser.`,
+    description: `Statistical physics applied to Spanish politics: how Senate votes compare with a universal law from other countries, a Markov chain of incumbency, and an Ising-type model of how districts vote that you can run in the browser.`,
     image: '/images/projects/socio/lattice.png',
     cover: true,
     tags: ['Sociophysics', 'Ising model', 'Markov chains', 'Monte Carlo'],
