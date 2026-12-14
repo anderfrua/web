@@ -126,7 +126,7 @@ export default function MarkovChain() {
         </div>
       </div>
       <figcaption className="mt-3 text-sm leading-relaxed text-muted">
-        The three-state chain fitted to Spanish heads of government since 1977. Transition probabilities from the
+        The three-state chain fitted to Spanish heads of government from 1977 to 2023. Transition probabilities from the
         thesis; the long-run shares are computed here from that matrix.
       </figcaption>
     </figure>

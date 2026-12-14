@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { AMBER, useWidth } from './useWidth';
 
-// Graphical solution of the mean-field equation  s = tanh(K s + mu),  K = Jz/2.
+// Graphical solution of the mean-field equation  s = tanh(K s + mu),  K = Jz.
 const M = { l: 36, r: 12, t: 12, b: 40 };
 const H = 280;
 const S = 1.25;
@@ -80,7 +80,7 @@ export default function MeanField() {
           </div>
           <div className="space-y-5 text-sm">
             <label className="block">
-              <span className="flex justify-between text-muted">Peer influence <span className="tabular-nums text-text">Jz/2 = {K.toFixed(2)}</span></span>
+              <span className="flex justify-between text-muted">Peer influence <span className="tabular-nums text-text">Jz = {K.toFixed(2)}</span></span>
               <input type="range" min={0} max={3} step={0.05} value={K} onChange={(e) => setK(Number(e.target.value))} className="mt-2 w-full accent-[#c0832c]" />
             </label>
             <label className="block">
@@ -88,7 +88,7 @@ export default function MeanField() {
               <input type="range" min={-1} max={1} step={0.05} value={mu} onChange={(e) => setMu(Number(e.target.value))} className="mt-2 w-full accent-[#c0832c]" />
             </label>
             <ul className="space-y-1 text-xs text-muted">
-              <li className="flex items-center gap-2"><span className="inline-block h-0.5 w-4" style={{ background: AMBER }} />tanh(Jz s̄/2 + μ)</li>
+              <li className="flex items-center gap-2"><span className="inline-block h-0.5 w-4" style={{ background: AMBER }} />tanh(Jz s̄ + μ)</li>
               <li className="flex items-center gap-2"><span className="inline-block w-4 border-t border-dashed border-muted" />s̄ itself</li>
               <li className="flex items-center gap-2"><span className="inline-block h-2.5 w-2.5 rounded-full bg-text" />stable solution <span className="ml-1 inline-block h-2.5 w-2.5 rounded-full border-2 border-text" />unstable</li>
             </ul>
@@ -98,8 +98,9 @@ export default function MeanField() {
       </div>
       <figcaption className="mt-3 text-sm leading-relaxed text-muted">
         The self-consistency condition of the mean-field approximation. Solutions are where the two curves cross.
-        With no field, the split solution s̄ = 0 loses stability once Jz/2 &gt; 1; a field μ tips the district
-        towards its sign.
+        With no field, the split solution s̄ = 0 loses stability once Jz &gt; 1, that is J &gt; 0.25 with z = 4; a
+        field μ tips the district towards its sign. Mean field overestimates order: the simulation above only
+        orders above J ≈ 0.44.
       </figcaption>
     </figure>
   );

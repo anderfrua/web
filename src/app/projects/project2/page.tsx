@@ -10,7 +10,7 @@ import MeanField from '@/components/socio/MeanField';
 export const metadata: Metadata = {
   title: 'Voters, spins and memory',
   description:
-    'A statistical-physics study of Spanish politics: universal vote distributions in the Senate, a Markov model of incumbency and an Ising-type model of how districts vote.',
+    'A statistical-physics study of Spanish politics: how Senate votes compare with a universal law from other countries, a Markov model of incumbency and an Ising-type model of how districts vote.',
 };
 
 function H2({ id, children }: { id: string; children: React.ReactNode }) {
@@ -74,7 +74,7 @@ export default function SociophysicsProject() {
         </div>
         <div>
           <p className="text-sm text-muted">Memory?</p>
-          <p className="mt-1 text-text">A three-state Markov chain of incumbency fits the record since 1977.</p>
+          <p className="mt-1 text-text">A three-state Markov chain of incumbency is consistent with the record from 1977 to 2023.</p>
         </div>
         <div>
           <p className="text-sm text-muted">A model?</p>
@@ -122,7 +122,7 @@ export default function SociophysicsProject() {
       </P>
       <Eq math={String.raw`F\!\left(\tfrac{vQ}{N}\right) = \frac{1}{\sqrt{2\pi\sigma^2}\,(vQ/N)} \exp\!\left[-\frac{\left(\ln\tfrac{vQ}{N} - \mu\right)^2}{2\sigma^2}\right]`} />
       <P>
-        The Spanish Senate is the one Spanish election where voters pick individual candidates, so I gathered
+        The Spanish Senate is the only national election in Spain where votes go to individual candidates rather than to a party list, so I gathered
         every result from 1977 to 2023 from the Senate’s archive and computed the ratio for each candidate.
       </P>
 
@@ -135,8 +135,8 @@ export default function SociophysicsProject() {
       </P>
       <P>
         The reason is mostly in the rules. In Italy, Poland or Finland each voter picks one candidate within a
-        list, so candidates of the same party compete for votes. In the Spanish Senate each voter can mark up
-        to three names, and most simply mark all three candidates of their party, so candidates of the same
+        list, so candidates of the same party compete for votes. In the Spanish Senate, in most provinces each voter
+        can mark up to three names, and most simply mark all three candidates of their party, so candidates of the same
         list end up with almost the same votes.{' '}
         <a
           href="https://doi.org/10.1038/srep01049"
@@ -150,16 +150,16 @@ export default function SociophysicsProject() {
         rules, and those that deviate do so because of their rules. The strong role of parties in Spanish
         politics reinforces the effect.
       </P>
+      <P>
+        So the log-normal shape survives a very different voting rule, and the width follows the rule, consistent
+        with the cross-country evidence. Spain shares the underlying statistics of countries where votes go
+        to individual candidates, with parameters set by its own electoral system. That is enough to justify
+        the next step: treating Spanish voting behaviour as a collective, physics-like system.
+      </P>
       <aside className="my-6 max-w-[65ch] border-l-2 border-signal pl-4 text-sm leading-relaxed text-muted">
         <span className="text-text">Revised version.</span> The results on this page were recomputed with the
         thesis’s code and data, and some values differ from the original thesis.
       </aside>
-      <P>
-        So the log-normal shape survives a very different voting rule, and the width follows the rule, as the
-        cross-country evidence predicts. Spain shares the underlying statistics of other open-list
-        democracies, with parameters set by its own electoral system. That is enough to justify the next
-        step: treating Spanish voting behaviour as a collective, physics-like system.
-      </P>
 
       {/* Markov */}
       <H2 id="memory">Question 2 · Does the system remember?</H2>
@@ -167,7 +167,8 @@ export default function SociophysicsProject() {
         If each election were a fresh coin toss, the past would not matter. To test that, I followed an
         approach from Rowden, Lloyd and Gilbert (2014) and modelled Spanish heads of government as a{' '}
         <Strong>Markov chain</Strong> with three states: first term, re-elected once, and re-elected two or
-        more times. Each general election is one step. Counting transitions in the record since 1977 gives the
+        more times. Each new government is one step. Counting transitions in the record from 1977 to 2023, with the repeat
+        elections of 2016 and November 2019 counted once, gives the
         matrix of probabilities, column by column from each state:
       </P>
       <Eq math={String.raw`x_n = P\,x_{n-1}, \qquad P = \begin{pmatrix} 0.2 & 0.4 & 0.5 \\ 0.8 & 0.2 & 0 \\ 0 & 0.4 & 0.5 \end{pmatrix}`} />
@@ -178,16 +179,16 @@ export default function SociophysicsProject() {
         Because the chain is irreducible, it has a single long-run state, the eigenvector of{' '}
         <InlineMath math="P" /> with eigenvalue 1. A <InlineMath math="\chi^2" /> goodness-of-fit test against
         the observed time spent in each state (5, 5 and 2 terms) gives <InlineMath math="\chi^2 = 0.83" /> and{' '}
-        <InlineMath math="p = 0.66" />: the record is <Strong>consistent with a chain where incumbency
-        matters</Strong>, so the hypothesis of memory cannot be ruled out. With twelve terms that is a modest
-        claim, but it is the ingredient the model needs.
+        <InlineMath math="p = 0.66" />: the record <Strong>matches the chain’s long-run shares</Strong>. With twelve terms, and the chain
+        fitted to the same record, this is a consistency check rather than a test of memory, but it is the
+        ingredient the model needs.
       </P>
 
       {/* Model */}
       <H2 id="model">Question 3 · Voters as spins</H2>
       <P>
         The final step combines both findings in one model, adapted from Rowden et al. and the Sznajd model
-        of opinion dynamics. Spain is simplified to two parties, which is close to its history, and the model
+        of opinion dynamics. Spain is simplified to two parties, which is close to its history until 2015, and the model
         works at three levels:
       </P>
       <ol className="mt-6 space-y-4">
@@ -208,8 +209,10 @@ export default function SociophysicsProject() {
       </P>
       <Eq math={String.raw`T_i = -\frac{J}{2}\, s_i \sum_{\langle il \rangle} s_l \;-\; \mu\, s_i`} />
       <P>
-        <InlineMath math="J" /> is the strength of social influence. The field <InlineMath math="\mu" /> carries
-        the memory: it depends on how the district voted last time, whether it went with the country, and
+        <InlineMath math="J" /> is the strength of social influence; summing <InlineMath math="T_i" /> over voters
+        gives the usual Ising energy, each pair counted once. The field <InlineMath math="\mu" /> carries
+        the memory: it depends on how the district voted last time, whether it went with the country (the average over all{' '}
+        <InlineMath math="N_c = 52" /> districts), and
         whether the leader’s term was judged a success (<InlineMath math="\beta_{\text{success}}" />) or a
         failure (<InlineMath math="\beta_{\text{failure}}" />):
       </P>
@@ -227,7 +230,7 @@ export default function SociophysicsProject() {
         <InlineMath math="z = 4" /> neighbours instead of their actual votes, and the model collapses to one
         self-consistency equation:
       </P>
-      <Eq math={String.raw`\bar s = \tanh\!\left(\frac{Jz}{2}\,\bar s + \mu\right)`} />
+      <Eq math={String.raw`\bar s = \tanh\!\left(Jz\,\bar s + \mu\right)`} />
       <P>
         It has no closed-form solution, so the thesis solves it graphically. Try it:
       </P>
@@ -237,9 +240,11 @@ export default function SociophysicsProject() {
       <P>
         Two results come out of this analysis. The leader’s field drags the district towards its own sign, and
         stronger peer influence pushes the solutions towards ±1, meaning more polarised districts. And with
-        the feedback written as a smooth function, the condition for a non-trivial solution,
+        the sign in the feedback replaced by a smooth step,{' '}
+        <InlineMath math="\operatorname{sign}(\bar s) \approx \tanh(\alpha \bar s)" />, where a large{' '}
+        <InlineMath math="\alpha" /> makes the step sharp, the condition for a non-trivial solution,
       </P>
-      <Eq math={String.raw`\frac{Jz}{2} + \alpha\,(1-\beta) > 1, \qquad \alpha \gg 1,`} />
+      <Eq math={String.raw`Jz + \alpha\,(1-\beta) > 1, \qquad \alpha \gg 1,`} />
       <P>
         is met for any <InlineMath math="J" /> whenever <InlineMath math="0 < \beta < 1" />. So no critical
         coupling should appear in the full simulations. What should change is the re-election rate: a
