@@ -74,7 +74,7 @@ export default function SociophysicsProject() {
         </div>
         <div>
           <p className="text-sm text-muted">Memory?</p>
-          <p className="mt-1 text-text">A three-state Markov chain of incumbency is consistent with the record from 1977 to 2023.</p>
+          <p className="mt-1 text-text">A three-state Markov chain of incumbency is consistent with the record from 1977 to 2019.</p>
         </div>
         <div>
           <p className="text-sm text-muted">A model?</p>
@@ -167,19 +167,21 @@ export default function SociophysicsProject() {
         If each election were a fresh coin toss, the past would not matter. To test that, I followed an
         approach from Rowden, Lloyd and Gilbert (2014) and modelled Spanish heads of government as a{' '}
         <Strong>Markov chain</Strong> with three states: first term, re-elected once, and re-elected two or
-        more times. Each new government is one step. Counting transitions in the record from 1977 to 2023, with the repeat
-        elections of 2016 and November 2019 counted once, gives the
-        matrix of probabilities, column by column from each state:
+        more times. Each step is a new government: Suárez’s governments count as one, the repeat elections of
+        2016 and 2019 count once, and a successor who takes office without an election (Calvo-Sotelo,
+        Sánchez in 2018) inherits the state of the government before. Counting the thirteen transitions
+        between the fourteen governments from 1977 to 2019 gives the matrix of probabilities, column by
+        column from each state:
       </P>
-      <Eq math={String.raw`x_n = P\,x_{n-1}, \qquad P = \begin{pmatrix} 0.2 & 0.4 & 0.5 \\ 0.8 & 0.2 & 0 \\ 0 & 0.4 & 0.5 \end{pmatrix}`} />
+      <Eq math={String.raw`x_n = P\,x_{n-1}, \qquad P = \begin{pmatrix} 1/3 & 0.4 & 0.5 \\ 2/3 & 0.2 & 0 \\ 0 & 0.4 & 0.5 \end{pmatrix}`} />
 
       <MarkovChain />
 
       <P>
         Because the chain is irreducible, it has a single long-run state, the eigenvector of{' '}
         <InlineMath math="P" /> with eigenvalue 1. A <InlineMath math="\chi^2" /> goodness-of-fit test against
-        the observed time spent in each state (5, 5 and 2 terms) gives <InlineMath math="\chi^2 = 0.83" /> and{' '}
-        <InlineMath math="p = 0.66" />: the record <Strong>matches the chain’s long-run shares</Strong>. With twelve terms, and the chain
+        the observed time spent in each state (6, 5 and 3 governments) gives <InlineMath math="\chi^2 = 0.20" /> and{' '}
+        <InlineMath math="p = 0.91" />: the record <Strong>matches the chain’s long-run shares</Strong>. With fourteen governments, and the chain
         fitted to the same record, this is a consistency check rather than a test of memory, but it is the
         ingredient the model needs.
       </P>

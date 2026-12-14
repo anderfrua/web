@@ -3,16 +3,16 @@
 import { useMemo, useState } from 'react';
 import { AMBER, BLUE, PINK, useWidth } from './useWidth';
 
-// Three-state Markov chain of Spanish heads of government (transition matrix from the thesis).
+// Three-state Markov chain of Spanish heads of government (transitions counted from the thesis's Figure 3).
 // P[to][from], columns sum to one.
 const P = [
-  [0.2, 0.4, 0.5],
-  [0.8, 0.2, 0.0],
+  [1 / 3, 0.4, 0.5],
+  [2 / 3, 0.2, 0.0],
   [0.0, 0.4, 0.5],
 ];
 
 const STATES = [
-  { id: 0, short: 'S₁', name: 'First term', color: AMBER, x: 110, y: 180, note: 'A leader elected for the first time. 80% go on to be re-elected; 20% are replaced by another newcomer.' },
+  { id: 0, short: 'S₁', name: 'First term', color: AMBER, x: 110, y: 180, note: 'A leader in their first term. Two in three go on to be re-elected; one in three is followed by another first-term government.' },
   { id: 1, short: 'S₂', name: 'Re-elected once', color: BLUE, x: 300, y: 100, note: 'Re-elected once. From here it splits: 40% are replaced, 40% win again, and 20% covers a leader who steps down mid-term and is succeeded.' },
   { id: 2, short: 'S₃', name: 'Re-elected twice or more', color: PINK, x: 490, y: 180, note: 'A long-standing incumbent. Even odds of another term or of a new leader.' },
 ];
@@ -80,7 +80,7 @@ export default function MarkovChain() {
               <g key={`${e.from}-${e.to}`} opacity={dim ? 0.2 : 1} className="transition-opacity">
                 <path d={e.d} fill="none" stroke={c} strokeWidth={on ? 3 : 1.6} markerEnd={`url(#mk-${on ? e.from : 'muted'})`} />
                 <text x={e.lx} y={e.ly} textAnchor="middle" fontSize={fs} fill="var(--color-text)" fontWeight={on ? 600 : 400}>
-                  {p.toFixed(1)}
+                  {Number(p.toFixed(2))}
                 </text>
               </g>
             );
@@ -97,15 +97,15 @@ export default function MarkovChain() {
           {current ? (
             <><span className="font-medium">{current.name}.</span> {current.note}</>
           ) : (
-            <span className="text-muted">Hover or tap a state to see where a leader goes next. Each arrow is one election.</span>
+            <span className="text-muted">Hover or tap a state to see where a leader goes next. Each arrow is one new government.</span>
           )}
         </p>
 
         <div className="mt-6 border-t border-line pt-5">
           <label className="flex flex-wrap items-center gap-3 text-sm text-muted">
-            <span>Start with a newly elected leader and run</span>
-            <input type="range" min={0} max={10} value={n} onChange={(e) => setN(Number(e.target.value))} className="w-40 accent-[#c0832c]" aria-label="Number of elections" />
-            <span className="tabular-nums text-text">{n} {n === 1 ? 'election' : 'elections'}</span>
+            <span>Start with a first-term leader and run</span>
+            <input type="range" min={0} max={10} value={n} onChange={(e) => setN(Number(e.target.value))} className="w-40 accent-[#c0832c]" aria-label="Number of governments" />
+            <span className="tabular-nums text-text">{n} {n === 1 ? 'government' : 'governments'}</span>
           </label>
           <div className="mt-4 space-y-2">
             {STATES.map((s, i) => (
@@ -121,13 +121,13 @@ export default function MarkovChain() {
           </div>
           <p className="mt-3 text-xs text-muted">
             The white tick is the long-run share, the stationary distribution π = ({pi.map((v) => v.toFixed(2)).join(', ')}).
-            Within four or five elections the starting point is forgotten.
+            Within two or three governments the starting point is forgotten.
           </p>
         </div>
       </div>
       <figcaption className="mt-3 text-sm leading-relaxed text-muted">
-        The three-state chain fitted to Spanish heads of government from 1977 to 2023. Transition probabilities from the
-        thesis; the long-run shares are computed here from that matrix.
+        The three-state chain fitted to Spanish heads of government from 1977 to 2019. Transitions counted from the thesis’s
+        Figure 3; the long-run shares are computed here from that matrix.
       </figcaption>
     </figure>
   );
