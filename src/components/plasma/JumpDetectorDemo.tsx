@@ -131,7 +131,7 @@ export default function JumpDetectorDemo() {
         <span className="w-12 text-sm tabular-nums text-text">×{thr.toFixed(1)}</span>
       </div>
       <figcaption className="mt-4 text-sm leading-relaxed text-muted">
-        <span className="text-text">{verdict}</span> A line is fitted to every 20 samples; a block is flagged
+        <span className="text-text">{verdict}</span> A line is fitted to every 20 samples (80 in the thesis; fewer here so the demo stays readable); a block is flagged
         when its change in slope is more than the threshold times the average change around it.
         <span className="ml-1 inline-flex items-center gap-1.5"><span className="inline-block h-2 w-2 rounded-full bg-[#c0832c]" />jump</span>
         <span className="ml-3 inline-flex items-center gap-1.5"><span className="inline-block h-2 w-2 rounded-full bg-[#c2577f]" />false alarm</span>

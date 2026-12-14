@@ -26,7 +26,7 @@ const timeline: Entry[] = [
     title: 'PhD researcher, Computational Neuroimaging Lab',
     place: 'BioBizkaia Health Research Institute, Cruces University Hospital · PhD in Biomedical Research, UPV/EHU',
     detail:
-      'Supervised by Jesús M. Cortés and Ivan Carcamo, both Ikerbasque researchers. The thesis focuses on mathematical and computational modelling of brain dynamics and connectivity, applied to brain ageing, neurodegenerative disease and the interplay between brain and metabolism.',
+      'Supervised by Jesús M. Cortés and Ivan Cárcamo-Orive, both Ikerbasque researchers. The thesis focuses on mathematical and computational modelling of brain dynamics and connectivity, applied to brain ageing, neurodegenerative disease and the interplay between brain and metabolism.',
     current: true,
   },
   {

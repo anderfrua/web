@@ -32,7 +32,7 @@ const Eq = ({ math }: { math: string }) => (
 const LEVELS = [
   {
     name: 'Micro: voters',
-    text: 'Each of the 52 provinces is a lattice of voters choosing between two parties. Every voter feels its four neighbours and the field of the party in power.',
+    text: 'Each of the 52 districts (50 provinces plus Ceuta and Melilla) is a lattice of voters choosing between two parties. Every voter feels its four neighbours and the field of the party in power.',
   },
   {
     name: 'Meso: parliament',
@@ -169,7 +169,7 @@ export default function SociophysicsProject() {
         <Strong>Markov chain</Strong> with three states: first term, re-elected once, and re-elected two or
         more times. Each step is a new government: Suárez’s governments count as one, the repeat elections of
         2016 and 2019 count once, and a successor who takes office without an election (Calvo-Sotelo,
-        Sánchez in 2018) inherits the state of the government before. Counting the thirteen transitions
+        Sánchez in 2018) inherits the state of the government before, which places Sánchez’s first electoral win, in 2019, among the re-elected states. Counting the thirteen transitions
         between the fourteen governments from 1977 to 2019 gives the matrix of probabilities, column by
         column from each state:
       </P>
@@ -248,7 +248,7 @@ export default function SociophysicsProject() {
       </P>
       <Eq math={String.raw`Jz + \alpha\,(1-\beta) > 1, \qquad \alpha \gg 1,`} />
       <P>
-        is met for any <InlineMath math="J" /> whenever <InlineMath math="0 < \beta < 1" />. So no critical
+        is met for any <InlineMath math="J" /> whenever <InlineMath math="\beta < 1" />, of either sign. So no critical
         coupling should appear in the full simulations. What should change is the re-election rate: a
         positive <InlineMath math="\beta" /> works against the incumbent, a negative one in their favour.
       </P>
@@ -256,7 +256,7 @@ export default function SociophysicsProject() {
       {/* Next */}
       <H2 id="next">Where it goes next</H2>
       <P>
-        The thesis ran first simulations of the full three-level model on the 52 Spanish provinces and used
+        The thesis ran first simulations of the full three-level model on the 52 Spanish districts (50 provinces plus Ceuta and Melilla) and used
         them to explore how <InlineMath math="J" />, <InlineMath math="\beta_{\text{success}}" /> and{' '}
         <InlineMath math="\beta_{\text{failure}}" /> shape re-election. Those runs were short and noisy. The
         natural next steps are longer simulations to calibrate the model properly against Spain’s re-election

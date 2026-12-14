@@ -66,7 +66,7 @@ export default function PlasmaProject() {
         </h1>
         <p className="mt-6 text-lg leading-relaxed text-muted sm:text-xl">
           A machine-learning system that tells which state the hydrogen plasma inside a particle-accelerator
-          ion source is in, using only signals the source already produces. Presented as a first-author paper
+          ion source is in, using only signals the source already produces. Published as a first-author paper
           at ECRIS 2024 in Darmstadt.
         </p>
         <div className="mt-8 flex flex-wrap gap-3 text-sm">
@@ -105,7 +105,7 @@ export default function PlasmaProject() {
         </div>
         <div>
           <p className="text-sm text-muted">The result</p>
-          <p className="mt-1 text-text">97% F1 without the camera, and a model that still works on a modified source.</p>
+          <p className="mt-1 text-text">97% F1 without the camera with a random forest. On a modified source only the neural network kept working, at about 85%.</p>
         </div>
       </section>
 
@@ -153,8 +153,8 @@ export default function PlasmaProject() {
       <H2 id="insight">The insight: the RF line already knows</H2>
       <P>
         Each sweep logged nine signals, from forward and reflected RF power to gas flow and the camera’s
-        luminosity. Cross-correlating them showed that luminosity tracks one of them closely:{' '}
-        <Strong>the RF matching signal (“adaptation”), with r = 0.67</Strong>. On top of that, every state jump
+        luminosity. Cross-correlating them showed that luminosity is moderately correlated with one of them:{' '}
+        <Strong>the RF matching signal (“adaptation”), with r = 0.67</Strong> (r² ≈ 0.45). On top of that, every state jump
         comes with a burst of RF noise. Together, those two always-available signals can stand in for the
         camera.
       </P>
@@ -252,7 +252,8 @@ export default function PlasmaProject() {
         The supervised models were a <Strong>random forest</Strong> (tuned by grid search: 10 trees, depth 5,
         Gini, evaluated with 5-fold cross-validation), a <Strong>dense neural network</Strong> (512, 256 and
         128 units with batch normalisation, dropout and L2 regularisation) and an <Strong>LSTM</Strong> over
-        sequences of samples.
+        sequences of samples. The random forest was scored with 5-fold cross-validation and the networks on a
+        single 80/20 split, so their scores are not strictly comparable.
       </P>
 
       <ModelComparison
@@ -273,15 +274,18 @@ export default function PlasmaProject() {
       {/* Twist */}
       <H2 id="generalisation">The twist: the best model on paper wasn’t</H2>
       <P>
-        Midway through, the source was upgraded, and its behaviour changed enough to treat it as a different
+        Midway through, the source was modified, and its behaviour changed enough to treat it as a different
         machine. That made a good test: would the models still work on a source they had never seen?
       </P>
       <P>
-        Detection did, after recalibrating two parameters. Classification was another story. The random forest
-        and k-means, so accurate before, <Strong>dropped below 50% F1</Strong>: they had learned the exact
-        shape of the original sweeps. The dense network, trained only on the old data, kept 79% with the
-        camera. Retrained on both datasets, it reached <Strong>84% with the camera and 85% without</Strong>.
-        It no longer needed the camera at all.
+        These results are in the thesis; the paper reports only the original source. Detection still worked,
+        after recalibrating two parameters. Classification was another story. The random forest and k-means,
+        so accurate before, <Strong>dropped below 50% F1</Strong>: they had learned the exact shape of the
+        original sweeps. The dense network, trained only on the old data, kept 79% with the camera and 64%
+        without. Retrained on both datasets, it reached <Strong>84% with the camera and 85% without</Strong>,
+        so on this data it no longer needed the camera. The datasets are small (34 jumps were detected in the
+        original sweeps shown above), so gaps of a few points, such as 84 against 85 or 79 on the new source
+        against 76 on the old one, are within the noise.
       </P>
 
       <ModelComparison
@@ -291,7 +295,7 @@ export default function PlasmaProject() {
           { model: 'Dense network', detail: 'trained on original', cam: 79, noCam: 64 },
           { model: 'Dense network', detail: 'retrained on both', cam: 84, noCam: 85 },
         ]}
-        caption={<>F1 score after the source was modified. Striped bars are only known to be below 50%; the thesis does not report them more precisely.</>}
+        caption={<>F1 score after the source was modified, as reported in the thesis. Striped bars are only known to be below 50%; the thesis does not report them more precisely.</>}
       />
 
       <P>

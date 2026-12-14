@@ -51,7 +51,7 @@ export default function BasqueProject() {
         <h1 className="mt-4 font-serif text-4xl leading-[1.1] tracking-tight text-text sm:text-6xl">Who speaks Basque first</h1>
         <p className="mt-6 text-lg leading-relaxed text-muted sm:text-xl">
           A simulated Basque Country where every person ages, moves, goes to school and talks to whoever is
-          nearby. Fitted to twenty years of survey data, then used to ask which language policies would
+          nearby. Fitted on the 2011 and 2016 surveys, checked against 2021, then used to ask which language policies would
           actually move the number of speakers.
         </p>
       </header>
@@ -77,7 +77,7 @@ export default function BasqueProject() {
         Can a simulation say anything about the future of a minority language? This project was the
         computational part of a master’s thesis on Basque revitalisation. The tool is an{' '}
         <Strong>agent-based model</Strong>, standard in sociophysics: you write down how individuals behave,
-        let thousands of them interact, and see what the population does.
+        let about a thousand of them interact, and see what the population does.
       </P>
       <P>
         I designed and implemented the model, adapted it to the Basque Autonomous Community, calibrated it
@@ -151,7 +151,7 @@ export default function BasqueProject() {
       <ValidationChart />
 
       <P>
-        The model runs about a point high throughout and predicts 38% for 2021 against the 36% measured. The survey points stay inside the spread of the runs. The fluency mix is
+        The model runs high, and the gap grows: about one point in 2011, 1.3 in 2016, and 38% predicted for 2021 against the 36% measured. The survey points stay inside the spread of the runs. The fluency mix is
         right at the extremes and less right in the middle. The model has too many people who find both
         languages equally easy.
       </P>

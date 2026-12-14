@@ -67,7 +67,7 @@ export default function WearProject() {
         </div>
         <div>
           <p className="text-sm text-muted">What it showed</p>
-          <p className="mt-1 text-text">No purely data-driven model wins in every regime: the case for physics-informed ones.</p>
+          <p className="mt-1 text-text">No purely data-driven model wins in every regime, which suggests trying physics-informed ones.</p>
         </div>
       </section>
 
@@ -80,7 +80,7 @@ export default function WearProject() {
         part degrades, and a way for engineers to see and trust what the model says.
       </P>
       <P>
-        Ikerlan’s AI &amp; Data team studies this on a bench that reproduces a <Strong>crank–slider mechanism</Strong>,
+        Ikerlan’s AI &amp; Data team studies this on a bench that simulates wear in wind-turbine components. It reproduces a <Strong>crank–slider mechanism</Strong>,
         the same geometry that turns rotation into linear motion in engines, compressors and pumps.
         The part under study is the bushing in the joint between crank and rod. As it wears, the joint loosens.
       </P>
@@ -164,20 +164,23 @@ export default function WearProject() {
       <ModelMatrix />
 
       <P>
-        <Strong>No architecture wins everywhere.</Strong> TCN is best in 7 of the 16 regimes on both metrics, GRU
-        in 6 by RMSE, and PatchTST takes 4 by CRPS, mostly with long histories. The best error in a regime ranges from
-        0.024 to 0.088 mm, which against a millimetre of total wear means relative errors up to about 8 %. Errors grow
-        with short histories and long horizons, exactly where a purely data-driven model has least to go on.
+        <Strong>No architecture wins everywhere.</Strong> TCN is best in 7 of the 16 regimes on both metrics; by
+        RMSE, GRU takes 6, PatchTST 2 and LSTM 1; by CRPS, GRU and PatchTST take 4 each and LSTM 1. The best RMSE in a
+        regime ranges from 0.024 to 0.088 mm. Against a millimetre of total wear that is up to about 9%, but the
+        bushings lost between 0.5 and 1 mm, so on the least-worn one the same error is closer to 18%. Errors grow
+        with the horizon, and the shortest history (24 h) is the worst on average, but the pattern is not clean:
+        96 h of history with a 72 h horizon is also among the worst cells, at 0.081 mm. Each value is an average
+        over only six folds.
       </P>
       <P>
-        That last point is the real finding. Wear is governed by physics that is partly known: Archard’s law says the
+        My reading, which the thesis does not test, is that this points to adding physics. Wear is governed by physics that is partly known: Archard’s law says the
         worn volume grows with the load and the sliding distance,
       </P>
       <Eq math="V = K \, \frac{F_N \, s}{H} ," />
       <P>
         with a wear coefficient <InlineMath math="K" /> and the hardness <InlineMath math="H" /> of the softer
         material. Models that build this in and learn only what it leaves out (hybrid, physics-informed models) are
-        the obvious next step. The environment exists to make testing them cheap.
+        the next thing to try; Ikerlan’s team is developing them, and the environment was built so they can be tested in it.
       </P>
 
       {/* Dashboard */}

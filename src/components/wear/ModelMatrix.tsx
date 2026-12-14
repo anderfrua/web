@@ -98,7 +98,7 @@ export default function ModelMatrix() {
                             {MODELS.map((nm, mj) => (
                               <p key={nm} className="flex justify-between tabular-nums">
                                 <span className={winner[k] === mj ? 'text-signal' : ''}>{nm}</span>
-                                <span>{rows[k][mj].toFixed(4)}</span>
+                                <span>{rows[k][mj].toFixed(3)}</span>
                               </p>
                             ))}
                           </div>
@@ -150,7 +150,7 @@ export default function ModelMatrix() {
                     <td className="py-1.5">{WINDOWS[Math.floor(k / 4)]} h</td>
                     <td className="py-1.5">{HORIZONS[k % 4]} h</td>
                     {v.map((x, j) => (
-                      <td key={j} className={`py-1.5 ${winner[k] === j ? 'text-text' : ''}`}>{x.toFixed(5)}</td>
+                      <td key={j} className={`py-1.5 ${winner[k] === j ? 'text-text' : ''}`}>{x.toFixed(3)}</td>
                     ))}
                   </tr>
                 ))}
@@ -161,7 +161,7 @@ export default function ModelMatrix() {
       </div>
       <figcaption className="mt-3 text-sm leading-relaxed text-muted">
         Forecast error of the four architectures on the bench, by how much history they see and how far ahead they
-        forecast. Leave-one-out over six experiments: train on five, test on the sixth, average the six results.
+        forecast. Leave-one-out over six experiments: train on five, test on the sixth, average the six results. The wear figure above shows five of them.
         RMSE scores the mean forecast; CRPS scores the whole predictive distribution. Both in millimetres, lower is
         better. Hover a cell to compare all four models.
       </figcaption>
