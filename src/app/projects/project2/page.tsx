@@ -135,6 +135,10 @@ export default function SociophysicsProject() {
         tend to tick every name of the party they support, which fits the strong role of parties in Spanish
         politics reported in the political-science literature.
       </P>
+      <aside className="my-6 max-w-[65ch] border-l-2 border-signal pl-4 text-sm leading-relaxed text-muted">
+        <span className="text-text">Revised version.</span> The results on this page were recomputed with the
+        thesis’s code and data, and some values differ from the original thesis.
+      </aside>
       <P>
         So Spain shares the underlying statistics of other democracies, with its own parameters. That is
         enough to justify the next step: treating Spanish voting behaviour as a collective, physics-like
