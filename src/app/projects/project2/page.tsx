@@ -135,6 +135,15 @@ export default function SociophysicsProject() {
         tend to tick every name of the party they support, which fits the strong role of parties in Spanish
         politics reported in the political-science literature.
       </P>
+      <aside className="my-6 max-w-[65ch] border-l-2 border-signal pl-4 text-sm leading-relaxed text-muted">
+        <span className="text-text">A correction to the thesis.</span> This page recomputes the results
+        with the thesis’s own code and data, and corrects some values in the original work. The thesis
+        reported a fit for Spain of <InlineMath math="\mu = 0.2,\ \sigma^2 = 0.98" />. Those are the two numbers
+        the fitting routine returns, <InlineMath math="\sigma" /> and <InlineMath math="e^{\mu}" />, with
+        their labels mixed up. The correct fit gives <InlineMath math="\mu \approx -0.02" /> and{' '}
+        <InlineMath math="\sigma \approx 0.2" />, so Spain differs from the universal curve in its width, not
+        only in where its peak sits.
+      </aside>
       <P>
         So Spain shares the underlying statistics of other democracies, with its own parameters. That is
         enough to justify the next step: treating Spanish voting behaviour as a collective, physics-like
