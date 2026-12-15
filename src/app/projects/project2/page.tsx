@@ -70,7 +70,7 @@ export default function SociophysicsProject() {
       <section aria-label="Summary" className="mt-12 grid gap-6 border-y border-line py-8 sm:grid-cols-3">
         <div>
           <p className="text-sm text-muted">Universal?</p>
-          <p className="mt-1 text-text">Spain follows the same log-normal shape as other countries, five times narrower because of how Senate ballots work.</p>
+          <p className="mt-1 text-text">Spain follows the same log-normal shape as other countries, five times narrower, probably because of how Senate ballots work.</p>
         </div>
         <div>
           <p className="text-sm text-muted">Memory?</p>
@@ -134,8 +134,8 @@ export default function SociophysicsProject() {
         peaked at 1.
       </P>
       <P>
-        The reason is mostly in the rules. In Italy, Poland or Finland each voter picks one candidate within a
-        list, so candidates of the same party compete for votes. In the Spanish Senate, in most provinces each voter
+        The likely reason is in the rules. In Italy, Poland or Finland each voter picks one or a few candidates
+        within a list, so candidates of the same party compete for votes. In the Spanish Senate, in most provinces each voter
         can mark up to three names, and most simply mark all three candidates of their party, so candidates of the same
         list end up with almost the same votes.{' '}
         <a
@@ -146,13 +146,13 @@ export default function SociophysicsProject() {
         >
           Chatterjee, Mitrović and Fortunato (2013)
         </a>{' '}
-        found the same across fifteen countries: universality holds among countries with similar election
+        found, across fifteen countries, that universality holds among countries with similar election
         rules, and those that deviate do so because of their rules. The strong role of parties in Spanish
         politics reinforces the effect.
       </P>
       <P>
-        So the log-normal shape survives a very different voting rule, and the width follows the rule, consistent
-        with the cross-country evidence. Spain shares the underlying statistics of countries where votes go
+        So the log-normal shape survives a very different voting rule, and the narrower width is what that
+        rule would lead you to expect, consistent with the cross-country evidence. Spain shares the underlying statistics of countries where votes go
         to individual candidates, with parameters set by its own electoral system. That is enough to justify
         the next step: treating Spanish voting behaviour as a collective, physics-like system.
       </P>

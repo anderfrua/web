@@ -198,10 +198,10 @@ export default function BasqueProject() {
       <LeversChart />
 
       <P>
-        <Strong>Who speaks first is the strongest lever.</Strong> If 20% more of the fluent speakers opened in
-        Basque, the share of speakers would be 7 to 9 points higher by 2034, close to what tripling adult
+        <Strong>Who speaks first is the strongest lever.</Strong> If the share of fluent speakers who open in
+        Basque rose by 20 percentage points (from 35% to 55%), the share of speakers would be 7 to 9 points higher by 2034, close to what tripling adult
         classes would do. The effect is clear within the first three years and grows roughly in proportion to
-        the push, by 1.3 to 2 points by 2024 for every extra 5% of speakers.
+        the push, by 1.3 to 2 points by 2024 for every extra 5 percentage points.
       </P>
       <P>
         <Strong>Adult classes add speakers one by one.</Strong> The gain is linear in the enrolment rate, with
