@@ -36,8 +36,8 @@ export default function PublicationsPage() {
           title="Automated prognostics environment for a wear test bench"
           venue="Universidad Internacional de La Rioja (UNIR) · carried out at Ikerlan"
           abstract="An event-driven pipeline that acquires laser measurements from a crank–slider wear bench, estimates wear with a soft sensor, forecasts it with uncertainty and streams the results to a real-time dashboard, with a comparison of data-driven forecasting models. The data belong to Ikerlan and are not public."
-          href="/projects/project3"
-          linkLabel="Read the project write-up"
+          href="/docs/TFM_BigData.pdf"
+          linkLabel="Read thesis (PDF)"
         />
 
         <PublicationCard
